@@ -120,6 +120,7 @@ Daten aus einer älteren Installation übernimmst du so: dort **Sicherung (JSON)
 
 - Die Daten liegen im App-Speicher (`/data/data.json`) und sind in jedem Home-Assistant-Backup enthalten.
 - Die App lädt nichts aus dem Internet nach; auch die Schrift liegt in der App.
+- Die Leiste von Home Assistant über der App wird ausgeblendet. Das Menü von Home Assistant öffnest du über den Knopf mit den drei Strichen oben links in der App.
 - Hell oder dunkel: Die Seite folgt der Einstellung des Geräts. Der Knopf mit Mond bzw. Sonne oben rechts schaltet um; die Wahl merkt sich das jeweilige Gerät.
 - Die App öffnet keinen Port nach außen. Sie beantwortet nur Anfragen, die über Home Assistant (Ingress) kommen; wer Home Assistant nicht nutzen darf, kommt nicht auf die Seite.
 - Alle Home-Assistant-Benutzer können die Seite öffnen, nicht nur Administratoren.

@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an der App. Die Versionsnummern folgen [Semantic Versioning](https://semver.org/lang/de/).
 
+## 1.13.0 – 2026-12-19
+
+- Die Leiste von Home Assistant über der App ist weg, die App nutzt den ganzen Bildschirm
+- Neu: Knopf mit den drei Strichen oben links öffnet das Menü von Home Assistant
+
 ## 1.12.0 – 2026-12-19
 
 - Neues Aussehen: helle, aufgeräumte Ansicht mit Kacheln; eine dunkle Ansicht gibt es über den Knopf oben rechts, sonst folgt die Seite der Einstellung des Geräts

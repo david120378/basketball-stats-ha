@@ -230,6 +230,24 @@ test('ohne Verbindung bleiben Eingaben erhalten und werden nachgesendet', async 
   } finally { await d.close(); await s.stop(); }
 });
 
+test('in Home Assistant eingebettet: Leiste ausblenden lassen, Menü-Knopf öffnet das Menü', async () => {
+  const s = await startServer(); const d = await device(s);
+  try {
+    assert.equal(await d.page.locator('#haMenu').isVisible(), false, 'ohne Einbettung kein Menü-Knopf');
+    const ctx = await browser.newContext({ viewport: { width: 402, height: 738 } });
+    const p = await ctx.newPage();
+    await p.route(s.url + '/rahmen', (r) => r.fulfill({ contentType: 'text/html', body: '<script>window.msgs=[];addEventListener("message",function(e){msgs.push(e.data)})</script><iframe src="' + s.url + '/" style="width:402px;height:700px;border:0"></iframe>' }));
+    await p.goto(s.url + '/rahmen');
+    await p.waitForFunction(() => window.msgs.length >= 1);
+    assert.deepEqual(await p.evaluate(() => window.msgs[0]), { type: 'home-assistant/subscribe-properties', kioskMode: true });
+    await p.frameLocator('iframe').locator('#haMenu').click();
+    await p.waitForFunction(() => window.msgs.length >= 2);
+    assert.deepEqual(await p.evaluate(() => window.msgs[1]), { type: 'home-assistant/toggle-menu' });
+    await ctx.close();
+    assert.deepEqual(d.errors, []);
+  } finally { await d.close(); await s.stop(); }
+});
+
 test('Tipp-Rückmeldung, lokale Schriften und Wachhalten des Bildschirms', async () => {
   const s = await startServer();
   const ctx = await browser.newContext({ viewport: { width: 402, height: 738 } });
