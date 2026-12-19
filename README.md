@@ -12,7 +12,8 @@ Eine App für Home Assistant (früher „Add-on“), mit der du die Statistiken 
 - Jedes Spiel mit Datum, Mannschaft, Gegner, Heim/Auswärts und Art (Hauptrunde, Playoffs, Testspiel) speichern
 - Auswertung: Schnitt pro Spiel und Trefferquoten, getrennt nach Saison, Mannschaft, nach Hauptrunde, Playoffs und Testspielen sowie Heim und Auswärts
 - Saison beenden: neue Spiele zählen danach für die nächste Saison, alte Saisons bleiben auswertbar
-- Spieler miteinander vergleichen: Diagramm und Tabelle mit allen Werten
+- Spieler miteinander vergleichen: je Statistik ein Balken pro Spieler, dazu eine Tabelle mit allen Werten
+- Helle und dunkle Ansicht
 - Verlaufsdiagramme – die angezeigten Statistiken sind frei wählbar
 - Export als CSV (für Excel/Numbers) und als JSON-Sicherung, Import beider Formate
 - Nur über Home Assistant erreichbar – kein offener Port, Daten im Home-Assistant-Backup
@@ -86,5 +87,5 @@ Vor jeder Veröffentlichung sollten alle Tests durchlaufen. Für den Betrieb der
 | `basketball_stats/index.html` | Die Seite selbst |
 | `basketball_stats/DOCS.md` | Anleitung, in Home Assistant sichtbar |
 | `basketball_stats/CHANGELOG.md` | Änderungsprotokoll, in Home Assistant sichtbar |
-| `basketball_stats/fonts/` | Schriften (Instrument Serif, Public Sans) samt Lizenztexten |
+| `basketball_stats/fonts/` | Schrift (Public Sans) samt Lizenztext |
 | `tests/` | Automatische Tests für Server und Seite |

@@ -15,7 +15,7 @@ Mit dieser App erfasst du die Statistiken eines oder mehrerer Basketballspieler 
 - Ein Tipp auf einen Spieler in der Leiste wechselt zu ihm. Alles darunter – laufendes Spiel, Auswertung, Diagramme, Spielliste – gehört immer zum gewählten Spieler.
 - Du kannst während eines Spiels zwischen Spielern hin- und herwechseln; jeder behält sein laufendes Spiel. Hat der Spieler, zu dem du wechselst, noch nichts erfasst, werden Gegner, Datum, Heim/Auswärts und Art übernommen.
 - **Spiel speichern** speichert nur das Spiel des gewählten Spielers – also für jeden Spieler einzeln speichern.
-- **Diesen Spieler löschen** (unten im Reiter Auswertung, zweimal antippen) entfernt den Spieler mit allen seinen Spielen. Der letzte Spieler lässt sich nicht löschen.
+- **Diesen Spieler löschen** (im Reiter Auswertung unter **Saison und Spieler verwalten**, zweimal antippen) entfernt den Spieler mit allen seinen Spielen. Der letzte Spieler lässt sich nicht löschen.
 - Welcher Spieler gerade gewählt ist, merkt sich jedes Gerät für sich.
 
 ## Mit mehreren Erfassern gleichzeitig arbeiten
@@ -59,17 +59,17 @@ Oben rechts steht der Speicherstatus: **Gespeichert** heißt, die Daten liegen i
 
 ## Auswerten
 
-Reiter **Auswertung**:
+Reiter **Auswertung**. Unter dem Namen des Spielers steht eine Filterzeile mit Auswahlfeldern; jedes zeigt in Klammern, wie viele Spiele dazugehören:
 
 - Auswahl der Saison (erscheint ab der zweiten Saison): die aktuelle Saison ist voreingestellt, ältere Saisons und **Alle Saisons** sind wählbar.
-- Auswahl der Mannschaft (erscheint, sobald ein Spiel einer Mannschaft zugeordnet ist): **Alle Mannschaften**, jede einzelne Mannschaft oder **Ohne Mannschaft** für Spiele ohne Zuordnung. Ältere Spiele ordnest du über den Stift in der Spielliste nachträglich zu.
+- Auswahl der Mannschaft (erscheint, sobald ein Spiel einer Mannschaft zugeordnet ist): **Alle Teams**, jede einzelne Mannschaft oder **Ohne Mannschaft** für Spiele ohne Zuordnung. Ältere Spiele ordnest du über den Stift in der Spielliste nachträglich zu.
 - Auswahl der Spielart – sie gilt zusammen mit der Mannschaft für alle Zahlen, Diagramme, die Spielliste und den CSV-Export:
   - **Gesamt**: Hauptrunde und Playoffs zusammen, ohne Testspiele
   - **Hauptrunde**: nur Spiele der Hauptrunde
   - **Playoffs**: nur Playoff-Spiele
   - **Testspiele**: eigene, getrennte Statistik für Freundschafts- und Testspiele
-- **Schnitt pro Spiel** und **Trefferquoten** über die Spiele der gewählten Art.
-- Filter **Alle / Heim / Auswärts**.
+- **Schnitt pro Spiel** und **Trefferquoten** über die Spiele der gewählten Art; unter jeder Quote zeigt ein Balken den Wert.
+- Auswahl **Alle Spiele / Heim / Auswärts**.
 - **Minuten** und **Starting 5** stehen bei den Schnitten: durchschnittliche Einsatzzeit der Spiele mit erfasster Zeit und die Zahl der Starts.
 - **Nach Quarter**: Punkte, Wurfquote, Rebounds, Assists und Minuten je Quarter als Schnitt pro Spiel; eine Zeile **OT**, wenn es eine Overtime gab. Erscheint, sobald ein Spiel mit Quartern erfasst wurde; ältere Spiele ohne Quarter zählen hier nicht mit.
 - **Verlauf**: Diagramme über den Zeitverlauf, ein Balken pro Spiel in zeitlicher Reihenfolge.
@@ -83,7 +83,7 @@ Reiter **Auswertung**:
 
 Jedes Spiel gehört zu einer Saison. Neue Spiele zählen immer für die aktuelle Saison; die erste heißt nach dem laufenden Spieljahr, z. B. „2026/27“.
 
-1. Im Reiter **Auswertung** nach unten zum Abschnitt **Saison** gehen.
+1. Im Reiter **Auswertung** ganz unten **Saison und Spieler verwalten** aufklappen.
 2. Bei Bedarf den vorgeschlagenen Namen der neuen Saison ändern.
 3. **Saison … beenden und neue beginnen** zweimal antippen.
 
@@ -100,11 +100,13 @@ Gut zu wissen:
 Reiter **Vergleich** (ab zwei Spielern):
 
 - Oben wählst du, welche Spieler in den Vergleich eingehen, und ob **Gesamt**, **Hauptrunde**, **Playoffs** oder **Testspiele** verglichen werden. Gibt es mehrere Saisons, wählst du auch hier die Saison.
-- **Im Diagramm**: eine Statistik auswählen, die Balken zeigen den Wert je Spieler.
-- **Alle Werte**: Tabelle mit allen Statistiken, eine Spalte pro Spieler. Der beste Wert je Zeile ist hervorgehoben – bei Ballverlusten und Fouls der niedrigste. Bei vielen Spielern lässt sich die Tabelle seitlich schieben.
+- Je Statistik steht ein Balken pro Spieler mit dem Wert daneben. Der beste Wert ist grün – bei Ballverlusten und Fouls der niedrigste. Sind alle gleich, ist keiner hervorgehoben.
+- **Alle Werte als Tabelle** klappt dieselben Zahlen als Tabelle auf, eine Spalte pro Spieler. Bei vielen Spielern lässt sie sich seitlich schieben.
 - Zählwerte sind Schnitte pro Spiel, Quoten rechnen über alle Würfe. Verglichen werden die Spiele aller Mannschaften eines Spielers.
 
 ## Export und Import
+
+Im Reiter **Auswertung** öffnet die Schaltfläche mit den drei Punkten rechts neben dem Namen das Menü:
 
 | Schaltfläche | Zweck |
 | --- | --- |
@@ -117,7 +119,8 @@ Daten aus einer älteren Installation übernimmst du so: dort **Sicherung (JSON)
 ## Datenspeicherung und Zugriff
 
 - Die Daten liegen im App-Speicher (`/data/data.json`) und sind in jedem Home-Assistant-Backup enthalten.
-- Die App lädt nichts aus dem Internet nach; auch die Schriften liegen in der App.
+- Die App lädt nichts aus dem Internet nach; auch die Schrift liegt in der App.
+- Hell oder dunkel: Die Seite folgt der Einstellung des Geräts. Der Knopf mit Mond bzw. Sonne oben rechts schaltet um; die Wahl merkt sich das jeweilige Gerät.
 - Die App öffnet keinen Port nach außen. Sie beantwortet nur Anfragen, die über Home Assistant (Ingress) kommen; wer Home Assistant nicht nutzen darf, kommt nicht auf die Seite.
 - Alle Home-Assistant-Benutzer können die Seite öffnen, nicht nur Administratoren.
 

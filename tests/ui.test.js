@@ -104,7 +104,7 @@ test('zwei Geräte erfassen gleichzeitig verschiedene Spieler', async () => {
     await a.page.waitForTimeout(600);
     const g = s.read().players.map((x) => [x.name, x.game.p2m, x.game.p3m]);
     assert.deepEqual(g, [['Ben', 8, 0], ['Anna', 0, 8]]);
-    await b.page.click('#tabSeason'); await b.page.click('#delPlayer'); await b.page.click('#delPlayer');   // B löscht Anna
+    await b.page.click('#tabSeason'); await b.page.click('#admin summary'); await b.page.click('#delPlayer'); await b.page.click('#delPlayer');   // B löscht Anna
     await a.page.waitForFunction(() => document.querySelectorAll('#players [data-act="player"]').length === 1, null, { timeout: 15000 });
     assert.equal(await a.page.innerText('#pts'), '16', 'Eingaben von A bleiben erhalten');
     assert.deepEqual(a.errors.concat(b.errors), []);
@@ -119,12 +119,13 @@ test('Auswertung trennt Hauptrunde, Playoffs, Testspiele, Heim/Auswärts und Man
     const p = d.page; await p.click('#tabSeason');
     const label = () => p.innerText('#gamesLabel');
     assert.match(await label(), /3 Spiele · Hauptrunde \+ Playoffs/);                 // Testspiel zählt nicht mit
-    await p.click('#sFriendly'); assert.match(await label(), /1 Spiel · Testspiele/);
-    await p.click('#sPlayoff'); assert.match(await label(), /1 Spiel · Playoffs/);
-    await p.click('#sComp'); await p.click('#fAway'); assert.match(await label(), /2 Spiele/);
-    await p.click('#fAll');
-    assert.deepEqual(await texts(p, '#teamFilter button'), ['Alle Mannschaften (4)', 'U14 (3)', 'U16 (1)']);
-    await p.locator('#teamFilter button').nth(2).click(); assert.match(await label(), /1 Spiel · .*U16/);
+    await p.selectOption('#typeFilter', 'friendly'); assert.match(await label(), /1 Spiel · Testspiele/);
+    await p.selectOption('#typeFilter', 'playoff'); assert.match(await label(), /1 Spiel · Playoffs/);
+    await p.selectOption('#typeFilter', 'comp'); await p.selectOption('#venueFilter', 'away'); assert.match(await label(), /2 Spiele/);
+    await p.selectOption('#venueFilter', 'all');
+    assert.deepEqual(await p.locator('#typeFilter option').allTextContents(), ['Gesamt (3)', 'Hauptrunde (2)', 'Playoffs (1)', 'Testspiele (1)']);
+    assert.deepEqual(await p.locator('#teamFilter option').allTextContents(), ['Alle Teams (4)', 'U14 (3)', 'U16 (1)']);
+    await p.selectOption('#teamFilter', { label: 'U16 (1)' }); assert.match(await label(), /1 Spiel · .*U16/);
     assert.equal(await p.locator('.chart[data-chart="pts"] .hit').count(), 1, 'Diagramm folgt dem Filter');
     assert.deepEqual(d.errors, []);
   } finally { await d.close(); await s.stop(); }
@@ -136,6 +137,7 @@ test('Saison beenden: neue Spiele zählen für die neue Saison, der Wechsel läs
   try {
     const p = d.page; await p.click('#tabSeason');
     assert.equal(await p.locator('#snFilter').isVisible(), false);
+    await p.click('#admin summary');
     await p.click('#snEnd'); await p.click('#snEnd'); await saved(p);
     assert.deepEqual(s.read().meta.seasons, ['2026/27', '2027/28']);
     assert.match(await p.innerText('#gamesLabel'), /Saison 2027\/28 · 0 Spiele/);
@@ -145,9 +147,9 @@ test('Saison beenden: neue Spiele zählen für die neue Saison, der Wechsel läs
     await p.click('#tabGame'); await add(p, 'p2m,p2a'); await p.click('#save'); await saved(p);
     assert.deepEqual(s.read().players[0].history.map((x) => x.sn || 0).sort(), [0, 1]);
     assert.equal(await p.locator('#snUndo').isVisible(), false, 'nach dem ersten Spiel nicht mehr zurücknehmbar');
-    await p.locator('#snFilter button', { hasText: '2026/27' }).click();
+    await p.selectOption('#snFilter', { label: 'Saison 2026/27' });
     assert.match(await p.innerText('#gamesLabel'), /Saison 2026\/27 · 1 Spiel/);
-    await p.locator('#snFilter button', { hasText: 'Alle Saisons' }).click();
+    await p.selectOption('#snFilter', { label: 'Alle Saisons' });
     assert.match(await p.innerText('#gamesLabel'), /Alle Saisons · 2 Spiele/);
     assert.deepEqual(d.errors, []);
   } finally { await d.close(); await s.stop(); }
@@ -157,13 +159,20 @@ test('Vergleich zeigt alle Spieler und hebt den besten Wert hervor', async () =>
   const s = await startServer({ v: 3, players: players(3), deleted: [] }); const d = await device(s);
   try {
     const p = d.page; await p.click('#tabCompare');
+    // je Statistik ein Balken pro Spieler, der beste in der Akzentfarbe
+    const pts = p.locator('#cmpChart .cm[data-k="pts"] .hb');
+    assert.deepEqual((await pts.allInnerTexts()).map((t) => t.replace(/\s+/g, ' ').trim()), ['Spieler1 #4 10,0', 'Spieler2 #5 12,0', 'Spieler3 #6 14,0']);
+    assert.deepEqual(await p.locator('#cmpChart .cm[data-k="pts"] .hb.best .v').allInnerTexts(), ['14,0']);
+    const w = await pts.locator('.tr i').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width));
+    assert.ok(w[0] < w[1] && w[1] < w[2], 'Balkenlänge folgt dem Wert');
+    await p.click('#cmpMore summary');
     assert.deepEqual(await texts(p, '#cmpTable thead th'), ['Statistik', 'Spieler1 #4', 'Spieler2 #5', 'Spieler3 #6']);
     const row = p.locator('#cmpTable tbody tr', { hasText: 'Punkte' });
     assert.deepEqual(await row.locator('td').allInnerTexts(), ['Punkte', '10,0', '12,0', '14,0']);
     assert.deepEqual(await row.locator('td.best').allInnerTexts(), ['14,0']);
-    assert.equal(await p.locator('#cmpChart .hb').count(), 3);
     await p.locator('#cmpPlayers button').nth(2).click();
     assert.equal(await p.locator('#cmpTable thead th').count(), 3);
+    assert.equal(await pts.count(), 2);
     assert.deepEqual(d.errors, []);
   } finally { await d.close(); await s.stop(); }
 });
@@ -175,7 +184,9 @@ test('Export und Import: CSV und Sicherung stellen gelöschte Daten wieder her',
   try {
     const p = d.page; await p.click('#tabSeason');
     const grab = async (sel, name) => {
+      await p.click('#menu summary');
       const [dl] = await Promise.all([p.waitForEvent('download'), p.click(sel)]);
+      assert.equal(await p.locator('#menu .list').isVisible(), false, 'Menü schließt nach der Auswahl');
       const file = path.join(s.dir, name); await dl.saveAs(file); return file;
     };
     const csv = await grab('#bCsv', 'export.csv');
@@ -236,8 +247,13 @@ test('Tipp-Rückmeldung, lokale Schriften und Wachhalten des Bildschirms', async
     await add(p, 'ast');
     assert.equal(await p.locator('#viewGame .tile.flash').count(), 1, 'Zähler-Kachel leuchtet auf');
     await p.evaluate(() => document.fonts.ready);
-    assert.equal(await p.evaluate(() => document.fonts.check("16px 'Public Sans'") && document.fonts.check("16px 'Instrument Serif'")), true, 'Schriften geladen');
+    assert.equal(await p.evaluate(() => document.fonts.check("16px 'Public Sans'")), true, 'Schrift geladen');
     assert.deepEqual(outside, [], 'keine Anfragen nach außen');
+    // Hell oder dunkel: umschalten und die Wahl nach dem Neuladen behalten
+    const theme = () => p.evaluate(() => document.documentElement.getAttribute('data-theme'));
+    assert.equal(await theme(), 'light', 'folgt ohne gemerkte Wahl dem Gerät');
+    await p.click('#mode'); assert.equal(await theme(), 'dark');
+    assert.notEqual(await p.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(243, 244, 246)');
     assert.deepEqual(await p.evaluate(() => window.__wake), ['an'], 'in der Erfassung wach');
     await p.click('#tabSeason');
     await p.waitForFunction(() => window.__wake.length === 2);

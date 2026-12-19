@@ -2,6 +2,15 @@
 
 Alle nennenswerten Änderungen an der App. Die Versionsnummern folgen [Semantic Versioning](https://semver.org/lang/de/).
 
+## 1.12.0 – 2026-12-19
+
+- Neues Aussehen: helle, aufgeräumte Ansicht mit Kacheln; eine dunkle Ansicht gibt es über den Knopf oben rechts, sonst folgt die Seite der Einstellung des Geräts
+- Auswertung: die Filter (Saison, Mannschaft, Spielart, Heim/Auswärts) stehen als Auswahlfelder in einer Filterzeile; Export und Import liegen im Menü mit den drei Punkten
+- Auswertung: Trefferquoten mit Balken; „Saison und Spieler verwalten“ ist unten eingeklappt
+- Vergleich: je Statistik ein Balken pro Spieler, der beste Wert in Grün; die Tabelle mit allen Werten lässt sich aufklappen
+- Die Serifenschrift entfällt, die App nutzt nur noch Public Sans
+- Spiel erfassen: Aufteilung unverändert, nur Farben und Schrift angepasst
+
 ## 1.11.0 – 2026-11-16
 
 - Neu: Der Bildschirm bleibt wach, solange „Spiel erfassen“ offen ist (sofern Browser bzw. App das unterstützen)
