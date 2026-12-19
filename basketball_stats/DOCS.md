@@ -50,7 +50,7 @@ Reiter **Spiel erfassen**. Die Ansicht ist so gebaut, dass alle Schaltflächen o
    - **Spielzüge**: Offensiv- und Defensiv-Rebounds, Assists, Steals, Blocks, Ballverluste und Fouls durch Antippen der Kachel hochzählen.
    - Jede getippte Taste leuchtet kurz auf – so siehst du auch aus dem Augenwinkel, dass die Eingabe angekommen ist.
    - Solange **Spiel erfassen** offen ist, hält die Seite den Bildschirm wach, sofern Browser bzw. App das unterstützen. Geht der Bildschirm trotzdem aus, läuft die Einsatzzeit richtig weiter.
-6. Vertippt? **Rückgängig** nimmt die letzte Eingabe zurück; mit **−** lässt sich jeder Wert einzeln korrigieren.
+6. Vertippt? Die Zeile **Zuletzt** zeigt die letzte Eingabe, **Rückgängig** nimmt sie zurück. Für ältere Eingaben **Korrigieren** antippen und danach die Taste, deren Wert um eins sinken soll – die Tasten sind solange rot. Danach geht es normal weiter; ohne Tipp endet die Korrektur nach einigen Sekunden von selbst.
 7. Nach dem Spiel **Spiel speichern**. Läuft die Uhr noch, wird sie dabei angehalten. Das Spiel wandert in die Auswertung, die Eingabe ist wieder leer.
 
 **Leeren** verwirft die laufende Eingabe. Zur Sicherheit muss die Schaltfläche zweimal angetippt werden.

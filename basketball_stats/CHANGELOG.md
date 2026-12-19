@@ -9,7 +9,8 @@ Alle nennenswerten Änderungen an der App. Die Versionsnummern folgen [Semantic 
 - Auswertung: Trefferquoten mit Balken; „Saison und Spieler verwalten“ ist unten eingeklappt
 - Vergleich: je Statistik ein Balken pro Spieler, der beste Wert in Grün; die Tabelle mit allen Werten lässt sich aufklappen
 - Die Serifenschrift entfällt, die App nutzt nur noch Public Sans
-- Spiel erfassen: Aufteilung unverändert, nur Farben und Schrift angepasst
+- Spiel erfassen: größere Tasten für Treffer, Fehlwurf und Zähler; die vielen Minus-Tasten sind weg, stattdessen gibt es **Korrigieren** (der nächste Tipp zieht eins ab)
+- Spiel erfassen: Zeile „Zuletzt“ zeigt die letzte Eingabe samt Quarter
 
 ## 1.11.0 – 2026-11-16
 

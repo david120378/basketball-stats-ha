@@ -38,7 +38,12 @@ test('Spiel erfassen: Punkte, Quoten, Rückgängig, Korrektur und Speichern', as
     assert.equal(await p.innerText('#reb'), '2');
     await p.click('#undo');                                            // letzter Rebound zurück
     assert.equal(await p.innerText('#reb'), '1');
-    await p.click('#viewGame [data-act="rem"][data-k="p3a"]');         // Fehlwurf Dreier entfernen
+    assert.match(await p.innerText('#lastTxt'), /Zuletzt: Offensiv-Rebound · Q1/);
+    assert.equal(await p.locator('#viewGame [data-act="rem"]').count(), 0, 'ohne Korrekturmodus zieht keine Taste ab');
+    await p.click('#fixBtn');                                          // Korrigieren: der nächste Tipp zieht eins ab
+    assert.equal(await p.locator('#viewGame [data-act="rem"][data-k="blk"]').isDisabled(), true, 'nichts abzuziehen');
+    await p.click('#viewGame [data-act="rem"][data-k="p3a"]');
+    assert.equal(await p.locator('#viewGame [data-act="rem"]').count(), 0, 'Korrekturmodus endet nach einem Tipp');         // Fehlwurf Dreier entfernen
     assert.equal(await p.innerText('#fgPct'), '100 %');
     await p.click('#save');
     assert.match(await p.innerText('#gamesLabel'), /1 Spiel/);
